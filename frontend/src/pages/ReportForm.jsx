@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
+import { useLanguage } from "../hooks/useLanguage";
 
 export default function ReportForm() {
+  const { t } = useLanguage();
   const [form, setForm] = useState({
     name: "",
     hazardType: "",
@@ -34,73 +36,72 @@ export default function ReportForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Report submitted! Check console for values.");
+    alert(t("Report submitted! Check console for values."));
     console.log(form);
     // Here you can integrate API POST request
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-blue-50 py-12 px-4">
-      <div className="max-w-2xl w-full bg-white p-8 rounded-2xl shadow-lg">
+      <div className="report-form-card max-w-2xl w-full bg-white p-8 rounded-2xl shadow-lg">
         <h2 className="text-3xl font-bold text-blue-900 mb-6 text-center">
-          📝 Report Ocean Hazard
+          📝 {t("Report Ocean Hazard")}
         </h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <input
             type="text"
             name="name"
-            placeholder="Your Name"
+            placeholder={t("Your Name")}
             value={form.name}
             onChange={handleChange}
-            className="w-full border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="form-control w-full border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
             required
           />
           <select
             name="hazardType"
             value={form.hazardType}
             onChange={handleChange}
-            className="w-full border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="form-control w-full border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
             required
           >
-            <option value="">Select Hazard Type</option>
-            <option value="High Waves">High Waves</option>
-            <option value="Storm Surge">Storm Surge</option>
-            <option value="Abnormal Tide">Abnormal Tide</option>
-            <option value="Coastal Flooding">Coastal Flooding</option>
+            <option value="">{t("Select Hazard Type")}</option>
+            <option value="High Waves">{t("High Waves")}</option>
+            <option value="Storm Surge">{t("Storm Surge")}</option>
+            <option value="Abnormal Tide">{t("Abnormal Tide")}</option>
+            <option value="Coastal Flooding">{t("Coastal Flooding")}</option>
           </select>
           <textarea
             name="description"
-            placeholder="Describe the hazard"
+            placeholder={t("Describe the hazard")}
             value={form.description}
             onChange={handleChange}
-            className="w-full border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="form-control w-full border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
             rows={4}
             required
           ></textarea>
-          <input type="file" name="media" onChange={handleChange} className="w-full" />
+          <input type="file" name="media" onChange={handleChange} className="form-control w-full rounded-lg border border-blue-100 p-2" />
 
-          {/* Editable Latitude and Longitude */}
           <div className="flex gap-4">
             <div className="flex-1">
-              <label className="block text-gray-700">Latitude</label>
+              <label className="block text-gray-700">{t("Latitude")}</label>
               <input
                 type="number"
                 name="latitude"
                 value={form.latitude}
                 onChange={handleChange}
-                className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="form-control w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
                 step="0.0001"
                 required
               />
             </div>
             <div className="flex-1">
-              <label className="block text-gray-700">Longitude</label>
+              <label className="block text-gray-700">{t("Longitude")}</label>
               <input
                 type="number"
                 name="longitude"
                 value={form.longitude}
                 onChange={handleChange}
-                className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="form-control w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
                 step="0.0001"
                 required
               />
@@ -109,9 +110,9 @@ export default function ReportForm() {
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-3 rounded-xl shadow-lg hover:bg-blue-700 transition"
+            className="primary-action w-full bg-blue-600 text-white py-3 rounded-xl shadow-lg hover:bg-blue-700"
           >
-            Submit Report
+            {t("Submit Report")}
           </button>
         </form>
       </div>

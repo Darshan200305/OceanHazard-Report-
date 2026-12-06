@@ -1,4 +1,7 @@
+import { useLanguage } from "../hooks/useLanguage";
+
 export default function DashboardCards() {
+  const { t } = useLanguage();
   const stats = [
     { label: "Reports Today", value: 12 },
     { label: "Active Hazards", value: 3 },
@@ -10,9 +13,9 @@ export default function DashboardCards() {
       {stats.map((s, i) => (
         <div
           key={i}
-          className="bg-white p-4 rounded-xl shadow-md text-center"
+          className="dashboard-stat-card rounded-xl border border-blue-100 bg-white p-4 text-center shadow-md"
         >
-          <h4 className="text-gray-500">{s.label}</h4>
+          <h4 className="text-gray-500">{t(s.label)}</h4>
           <p className="text-2xl font-bold">{s.value}</p>
         </div>
       ))}

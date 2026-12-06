@@ -59,6 +59,10 @@ The dashboard will be available at http://localhost:5173.
 - **Social Media Data Ingestion**: Automatically fetches and processes posts from social media platforms such as Twitter, Reddit, and YouTube to identify potential hazard events.
 - **Automated Classification**: A rule-based classifier analyzes social media post content to automatically assign a hazard type (e.g., Flood, Cyclone, Tsunami) and an urgency level (High, Medium, Low).
 - **Hotspot Visualization**: Aggregates data from both user reports and social media feeds to generate a dynamic heatmap of high-risk coastal areas.
+- **Coastal Safety Planner**: Provides hazard-specific preparedness checklists for high waves, storm surge, abnormal tides, and coastal flooding, with progress saved locally in the browser.
+- **Visual Coastal Gallery**: Adds representative ocean imagery to the home page to make safety guidance easier to explore.
+- **Dashboard Analytics and Notices**: Charts sample reports by hazard and severity, with interactive example safety notifications clearly marked as demo data.
+- **Ocean Hazard Command Center**: Adds overview, map, report queue, analytics, emergency guidance, and social-intelligence views. Sample alerts can be opened and acknowledged, and reports can be searched and filtered.
 
 ## Tech Stack
 
